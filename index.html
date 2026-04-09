@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mr. BYIRINGIRO Obed | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --green-dark:   #1a4731;
+      --green-mid:    #2e7d52;
+      --green-light:  #4caf80;
+      --green-pale:   #d4edda;
+      --gold:         #c8a84b;
+      --gold-light:   #f0d890;
+      --cream:        #faf8f2;
+      --white:        #ffffff;
+      --text-dark:    #1a1a1a;
+      --text-mid:     #444;
+      --text-light:   #777;
+      --card-bg:      #ffffff;
+      --shadow:       0 8px 32px rgba(30,80,50,0.10);
+      --radius:       18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46,125,82,0.10);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      box-shadow: 0 2px 16px rgba(30,80,50,0.07);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--green-dark);
+      text-decoration: none;
+    }
+    .nav-brand .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-mid), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem; font-weight: 700;
+    }
+    .nav-brand span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+    .nav-links a {
+      font-size: 0.92rem; font-weight: 500; color: var(--text-mid);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--green-mid); }
+    .btn-signin {
+      background: var(--green-dark); color: #fff;
+      border: none; border-radius: 30px;
+      padding: 9px 22px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .btn-signin:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    /* Hamburger for mobile */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--green-dark); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5vw 60px;
+      background: linear-gradient(135deg, #f0f9f4 0%, #faf8f2 60%, #e8f5e9 100%);
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(76,175,128,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #home::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,168,75,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: flex; align-items: center; gap: 60px;
+    }
+    .hero-text { flex: 1; animation: fadeUp .8s ease both; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--green-pale); color: var(--green-dark);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 18px;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900; line-height: 1.12;
+      color: var(--green-dark);
+      margin-bottom: 18px;
+    }
+    .hero-text h1 span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--text-mid); line-height: 1.7;
+      max-width: 480px; margin-bottom: 32px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green-dark); color: #fff;
+      padding: 14px 32px; border-radius: 40px;
+      font-size: 0.97rem; font-weight: 600; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(26,71,49,0.25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,71,49,0.30); }
+    .hero-image-wrap {
+      flex-shrink: 0; width: 340px;
+      animation: fadeUp .9s .15s ease both;
+      position: relative;
+    }
+    .hero-image-wrap img {
+      width: 100%; border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(30,80,50,0.18);
+      object-fit: cover; display: block;
+    }
+    .hero-image-wrap .badge {
+      position: absolute; bottom: 20px; left: -18px;
+      background: #fff; border-radius: 14px;
+      padding: 10px 18px; box-shadow: var(--shadow);
+      font-size: 0.82rem; font-weight: 600; color: var(--green-dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-image-wrap .badge .dot { width: 10px; height: 10px; background: var(--green-light); border-radius: 50%; }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 90px 5vw; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-label {
+      display: inline-block;
+      background: var(--green-pale); color: var(--green-dark);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--green-dark); font-weight: 900;
+    }
+    .section-title span { color: var(--gold); }
+    .section-sub {
+      color: var(--text-light); font-size: 1rem; margin-top: 10px; max-width: 520px; margin-inline: auto;
+    }
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    }
+    .about-photo {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 16px 48px rgba(30,80,50,0.14);
+      max-height: 420px;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-photo-placeholder {
+      width: 100%; height: 360px;
+      background: linear-gradient(135deg, var(--green-pale), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; color: rgba(255,255,255,0.6);
+    }
+    .bio-card {
+      background: linear-gradient(135deg, var(--green-pale), #e8f5e9);
+      border-radius: var(--radius); padding: 32px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--green-mid);
+    }
+    .bio-card p { color: var(--text-mid); line-height: 1.8; font-size: 0.97rem; }
+    .skills-card {
+      background: linear-gradient(135deg, #e8f5e9, var(--green-pale));
+      border-radius: var(--radius); padding: 28px;
+      border-left: 4px solid var(--gold);
+    }
+    .skills-card h4 { color: var(--green-dark); font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: var(--white); color: var(--green-dark);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 30px;
+      border: 1.5px solid var(--green-light);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pill i { color: var(--green-mid); font-size: 0.75rem; }
+    .btn-cv {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 24px;
+      background: var(--gold); color: var(--green-dark);
+      padding: 12px 28px; border-radius: 30px;
+      font-size: 0.9rem; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(200,168,75,0.25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-cv:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,168,75,0.35); }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: #f5fbf7; }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .project-card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(30,80,50,0.14); }
+    .project-card-top {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .project-card-top.c1 { background: linear-gradient(135deg, #d4edda, #a8d5b8); }
+    .project-card-top.c2 { background: linear-gradient(135deg, #d4eaf5, #a8c8e8); }
+    .project-card-top.c3 { background: linear-gradient(135deg, #fde8c8, #f5c878); }
+    .project-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .project-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem; color: var(--green-dark); margin-bottom: 8px;
+    }
+    .project-body p { font-size: 0.87rem; color: var(--text-light); line-height: 1.6; flex: 1; }
+    .btn-read {
+      display: inline-block; margin-top: 16px;
+      background: var(--green-pale); color: var(--green-dark);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 7px 18px; border-radius: 20px; text-decoration: none;
+      border: 1.5px solid var(--green-light);
+      transition: background .2s, color .2s;
+    }
+    .btn-read:hover { background: var(--green-mid); color: #fff; }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--white); }
+    .skills-expertise-label {
+      display: inline-block; background: linear-gradient(90deg, var(--green-mid), var(--gold));
+      color: #fff; font-size: 0.88rem; font-weight: 700;
+      padding: 7px 22px; border-radius: 20px; margin-bottom: 40px;
+    }
+    .skills-expertise-label span { color: var(--gold-light); }
+    .skills-oval-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+      justify-items: center;
+    }
+    .skill-oval {
+      border: 2.5px solid var(--green-light);
+      border-radius: 50% / 45%;
+      width: 200px; height: 220px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #f5fbf7; gap: 10px;
+      transition: box-shadow .25s, transform .25s;
+      padding: 18px;
+      text-align: center;
+    }
+    .skill-oval:hover { box-shadow: 0 8px 32px rgba(46,125,82,0.14); transform: translateY(-4px); }
+    .skill-oval .skill-icon { font-size: 2.6rem; }
+    .skill-oval h4 { font-size: 0.92rem; font-weight: 700; color: var(--green-dark); }
+
+    /* ─── EXPERIENCES ─── */
+    #experiences { background: #f5fbf7; }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 10px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--green-mid), var(--gold));
+    }
+    .timeline-item { position: relative; margin-bottom: 36px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -27px; top: 14px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--green-mid); border: 3px solid var(--white);
+      box-shadow: 0 0 0 3px var(--green-mid);
+    }
+    .timeline-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 26px 28px; box-shadow: var(--shadow);
+      border-left: 4px solid var(--green-mid);
+    }
+    .timeline-card.gold { border-left-color: var(--gold); }
+    .timeline-year {
+      font-size: 0.78rem; font-weight: 700; color: var(--green-mid);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .timeline-card.gold .timeline-year { color: var(--gold); }
+    .timeline-card h3 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+    .timeline-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+    .timeline-card ul { margin-top: 10px; padding-left: 18px; }
+    .timeline-card ul li { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 4px; }
+
+    /* ─── BLOGS ─── */
+    #blogs { background: var(--white); }
+    .blog-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-btn {
+      padding: 7px 20px; border-radius: 20px;
+      border: 1.5px solid var(--green-light);
+      background: #fff; color: var(--green-dark);
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+    .blogs-list { display: flex; flex-direction: column; gap: 20px; }
+    .blog-card {
+      border-radius: var(--radius); padding: 28px 32px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+      box-shadow: var(--shadow); transition: transform .2s;
+    }
+    .blog-card:hover { transform: translateX(4px); }
+    .blog-card.pink { background: #fff0f0; border-left: 4px solid #e57373; }
+    .blog-card.gray { background: #f5f5f5; border-left: 4px solid #9e9e9e; }
+    .blog-card.green { background: var(--green-pale); border-left: 4px solid var(--green-mid); }
+    .blog-card h3 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 5px; }
+    .blog-card p { font-size: 0.87rem; color: var(--text-mid); }
+    .blog-card .cat { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+    .blog-card .btn-read { white-space: nowrap; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: #f5fbf7; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .testimonial-card {
+      background: linear-gradient(135deg, var(--green-pale), #e8f5e9);
+      border-radius: var(--radius); padding: 32px;
+      border-left: 4px solid var(--green-mid);
+      box-shadow: var(--shadow);
+    }
+    .testimonial-card .quote { font-size: 2rem; color: var(--green-mid); line-height: 1; margin-bottom: 10px; }
+    .testimonial-card p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+    .testimonial-card .author { font-size: 0.85rem; font-weight: 700; color: var(--green-dark); }
+    .testimonial-card .role { font-size: 0.78rem; color: var(--text-light); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--white); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 16px; }
+    .contact-info p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+    .contact-detail { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.92rem; color: var(--text-mid); }
+    .contact-detail i { color: var(--green-mid); width: 20px; }
+    .social-row { display: flex; gap: 14px; margin-top: 24px; }
+    .social-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+    .social-icon:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+    .si-phone { background: #25D366; color: #fff; }
+    .si-fb { background: #1877F2; color: #fff; }
+    .si-ig { background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: #fff; }
+    .si-li { background: #0077B5; color: #fff; }
+    .si-x { background: #000; color: #fff; }
+    .contact-form-card {
+      background: #f5fbf7; border-radius: var(--radius);
+      padding: 36px; box-shadow: var(--shadow);
+    }
+    .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-dark); margin-bottom: 22px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--green-dark); display: block; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--green-light); border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text-dark);
+      background: #fff; outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--green-mid); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-msg {
+      background: var(--green-dark); color: #fff;
+      border: none; border-radius: 30px;
+      padding: 13px 34px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-msg:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--green-dark); color: rgba(255,255,255,0.85);
+      text-align: center; padding: 20px 5vw;
+      font-size: 0.88rem;
+    }
+    footer span { color: var(--gold-light); font-weight: 600; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; gap: 36px; }
+      .hero-image-wrap { width: 90%; max-width: 320px; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; }
+      .projects-grid, .skills-oval-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #fff; padding: 16px 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .projects-grid, .skills-oval-grid { grid-template-columns: 1fr; }
+      .blog-card { flex-direction: column; }
+      section { padding: 60px 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar">
+  <a class="nav-brand" href="#home">
+    <div class="avatar">OB</div>
+    My <span>&nbsp;Portfolio</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#blogs">Blogs</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="btn-signin">Sign in</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-tag">🌿 Environmental Health Sciences</span>
+      <h1>Mr. <span>BYIRINGIRO</span> Obed</h1>
+      <p class="hero-subtitle">
+        Environmental Health Sciences Student — Passionate about improving community health through sustainable environmental solutions.
+      </p>
+      <a href="#projects" class="hero-cta">
+        <i class="fas fa-eye"></i> View My Work
+      </a>
+    </div>
+    <div class="hero-image-wrap">
+      <!-- Replace the src below with an actual photo path if available -->
+      <div style="width:100%;height:340px;background:linear-gradient(135deg,#2e7d52,#1a4731);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:5rem;color:rgba(255,255,255,0.3);">
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <div class="badge">
+        <div class="dot"></div>
+        Open to Opportunities
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">Who <span>I Am</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <div style="width:100%;height:380px;background:linear-gradient(135deg,#4caf80,#2e7d52);display:flex;align-items:center;justify-content:center;font-size:7rem;color:rgba(255,255,255,0.25);">
+          <i class="fas fa-user-md"></i>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="bio-card">
+          <p>I am an Environmental Health Sciences student with a strong interest in public health, community outreach, and sustainable environmental solutions. I am committed to applying knowledge and innovation to improve health outcomes in communities.</p>
+        </div>
+        <div class="skills-card">
+          <h4>🌟 Core Skills</h4>
+          <div class="skill-pills">
+            <span class="pill"><i class="fas fa-heartbeat"></i> Public Health</span>
+            <span class="pill"><i class="fas fa-leaf"></i> Environmental Safety</span>
+            <span class="pill"><i class="fas fa-chart-bar"></i> Research & Data Collection</span>
+            <span class="pill"><i class="fas fa-people-carry"></i> Community Outreach</span>
+          </div>
+        </div>
+        <a href="#" class="btn-cv"><i class="fas fa-download"></i> Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROJECTS ══════════════ -->
+<section id="projects">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title">Our <span>Projects</span></h2>
+      <p class="section-sub">Community-driven public health initiatives making real impact</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-card-top c1">🤝</div>
+        <div class="project-body">
+          <h3>Community Hygiene Initiative</h3>
+          <p>Promoting sanitation and hygiene practices in rural communities through education and outreach programs.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-card-top c2">🏫</div>
+        <div class="project-body">
+          <h3>School Health Education</h3>
+          <p>Teaching students about disease prevention, hygiene, and environmental safety to build healthier habits early.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-card-top c3">♻️</div>
+        <div class="project-body">
+          <h3>Waste Management</h3>
+          <p>Supporting proper waste disposal and recycling programs to reduce environmental pollution.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SKILLS ══════════════ -->
+<section id="skills">
+  <div class="inner">
+    <div class="section-header reveal">
+      <div class="skills-expertise-label">Skills / <span>expertise</span></div>
+      <h2 class="section-title">Areas of <span>Expertise</span></h2>
+    </div>
+    <div class="skills-oval-grid">
+      <div class="skill-oval reveal">
+        <div class="skill-icon">🏫</div>
+        <h4>School Health Outreach</h4>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+      <div class="skill-oval reveal">
+        <div class="skill-icon">💧</div>
+        <h4>Clean Water Sensitization</h4>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+      <div class="skill-oval reveal">
+        <div class="skill-icon">🌾</div>
+        <h4>Rural Health Education</h4>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EXPERIENCES ══════════════ -->
+<section id="experiences">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">My Journey</span>
+      <h2 class="section-title">Work <span>Experiences</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-year">2023</div>
+          <h3>Academic Project – Public Health Research</h3>
+          <p>Worked on research related to environmental and community health challenges.</p>
+          <p style="font-size:0.85rem;color:var(--green-dark);font-weight:600;margin-top:10px;">Key achievements:</p>
+          <ul>
+            <li>Collected and analyzed field data</li>
+            <li>Presented findings in class/project setting</li>
+            <li>Strengthened research and reporting skills</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-card gold">
+          <div class="timeline-year">2024 – Present</div>
+          <h3>Environmental Health Sciences Student</h3>
+          <p>Gaining knowledge in public health, sanitation, disease prevention, and environmental safety.</p>
+          <p style="font-size:0.85rem;color:var(--gold);font-weight:600;margin-top:10px;">Key achievements:</p>
+          <ul>
+            <li>Participated in academic research and group projects</li>
+            <li>Developed skills in data collection and analysis</li>
+            <li>Engaged in community health-related studies</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOGS ══════════════ -->
+<section id="blogs">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">Insights</span>
+      <h2 class="section-title">Latest <span>Blogs</span></h2>
+    </div>
+    <div class="blog-filters reveal">
+      <button class="filter-btn active" onclick="filterBlog('all', this)">All</button>
+      <button class="filter-btn" onclick="filterBlog('health', this)">Health</button>
+      <button class="filter-btn" onclick="filterBlog('environment', this)">Environment</button>
+      <button class="filter-btn" onclick="filterBlog('research', this)">Research</button>
+    </div>
+    <div class="blogs-list">
+      <div class="blog-card pink reveal" data-cat="health">
+        <div>
+          <h3>The Importance of Hygiene in Disease Prevention</h3>
+          <p>Simple hygiene practices that significantly reduce infection risks.</p>
+          <p class="cat">Category: Public Health</p>
+        </div>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+      <div class="blog-card gray reveal" data-cat="health">
+        <div>
+          <h3>Urbanization and Emerging Diseases</h3>
+          <p>How rapid urban growth contributes to the spread of infectious diseases.</p>
+          <p class="cat">Category: Health</p>
+        </div>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+      <div class="blog-card green reveal" data-cat="environment">
+        <div>
+          <h3>Waste Management and Community Health</h3>
+          <p>Understanding how proper waste disposal improves environmental safety.</p>
+          <p class="cat">Category: Environment</p>
+        </div>
+        <a href="#" class="btn-read">Read more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">Kind Words</span>
+      <h2 class="section-title">What People <span>Say</span></h2>
+      <p class="section-sub">What people say about my work and dedication.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="quote">"</div>
+        <p>A dedicated and passionate student who consistently demonstrates strong commitment to improving community health.</p>
+        <div class="author">Dr. Jean Bosco</div>
+        <div class="role">Lecturer, Public Health</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <div class="inner">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact <span>Me</span></h2>
+    </div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h3>Let's Connect</h3>
+        <p>Reach out to learn more about our projects and how you can be part of improving community health.</p>
+        <div class="contact-detail"><i class="fas fa-user"></i> BYIRINGIRO Obed</div>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> obedbyiringiro3@gmail.com</div>
+        <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> Kigali, Gasabo District, Rwanda</div>
+        <div class="social-row">
+          <a href="#" class="social-icon si-phone"><i class="fas fa-phone"></i></a>
+          <a href="#" class="social-icon si-fb"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon si-ig"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon si-li"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon si-x"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="contact-form-card reveal">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="How can I help you?"></textarea>
+        </div>
+        <button class="btn-msg"><i class="fas fa-paper-plane"></i> Message us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <span>Kigali, Gasabo District, Rwanda</span> &nbsp;|&nbsp; &copy; 2025 BYIRINGIRO Obed. All rights reserved.
+</footer>
+
+<script>
+  // ── Mobile nav toggle ──
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // ── Active nav link on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── Scroll-reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Blog filter ──
+  function filterBlog(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
